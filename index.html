@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNO DUO — Online</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="shell">
+<header><div class="logo">UNO<span>DUO</span></div><div class="sub">TWO PLAYERS · ONE TABLE</div></header>
+<section id="lobby" class="panel">
+<h1>Ready to play?</h1><p>Create a room or join your friend's room code.</p>
+<label>Your name<input id="name" maxlength="18" placeholder="Enter player name"></label>
+<div class="modes"><button class="mode selected" data-mode="normal"><b>NORMAL</b><small>Classic-style rules</small></button><button class="mode" data-mode="mercy"><b>NO MERCY</b><small>Stacking + extra wild cards</small></button></div>
+<div class="actions"><button id="create" class="primary">Create room</button></div>
+<div class="join"><input id="roomCode" placeholder="ROOM CODE" maxlength="6"><button id="join" class="secondary">Join room</button></div>
+<div id="lobbyMsg" class="msg"></div>
+</section>
+<section id="game" class="panel hidden">
+<div class="gamehead"><div><span class="eyebrow">ROOM CODE</span><strong id="codeLabel">------</strong><button id="copy" class="tiny">COPY</button></div><div class="modeTag" id="modeLabel">NORMAL</div></div>
+<div class="opponent"><div><span class="eyebrow">OPPONENT</span><strong id="oppName">Waiting…</strong></div><span id="oppCount" class="count">7 cards</span></div>
+<div class="table">
+<div class="deckside"><div class="back">UNO</div><small>DRAW PILE</small><button id="draw" class="secondary">Draw</button></div>
+<div class="topside"><div id="topCard" class="card big"><span>UNO</span></div><small id="currentColor">CURRENT COLOR</small></div>
+</div>
+<div id="status" class="status">Waiting for another player…</div>
+<div class="you"><div class="youhead"><strong id="yourName">YOUR HAND</strong><span id="turnLabel"></span></div><div id="hand" class="hand"></div></div>
+<div class="bottomActions"><button id="pass" class="secondary">Pass turn</button><button id="newGame" class="secondary">Back to lobby</button></div>
+</section>
+<div id="colorModal" class="modal hidden"><div class="modalbox"><h3>Choose a color</h3><div class="colorChoices"><button data-color="red" class="red"></button><button data-color="yellow" class="yellow"></button><button data-color="green" class="green"></button><button data-color="blue" class="blue"></button></div></div></div>
+<div id="toast" class="toast"></div>
+<footer>Fan-made UNO-style two-player demo · Not affiliated with Mattel</footer>
+</main><script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
